@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101725" />
+    <title>拾光 · AI 聊天助手</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+          </div>
+          <div>
+            <strong>拾光</strong>
+            <p>AI 聊天助手</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="status-badge" id="statusBadge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">正在连接</span>
+          </div>
+          <button
+            class="icon-text-button"
+            id="clearButton"
+            type="button"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5"
+              />
+            </svg>
+            新对话
+          </button>
+        </div>
+      </header>
+
+      <section
+        class="chat-area"
+        id="chatArea"
+        aria-label="聊天记录"
+        aria-live="polite"
+      >
+        <div class="welcome" id="welcome">
+          <div class="welcome-orbit" aria-hidden="true">
+            <div class="welcome-core"></div>
+          </div>
+          <p class="eyebrow">随时开始</p>
+          <h1>今天想聊点什么？</h1>
+          <p class="welcome-copy">
+            我可以帮你梳理思路、解释概念、润色文字，也可以陪你一起完成一个小任务。
+          </p>
+
+          <div class="suggestion-grid">
+            <button
+              class="suggestion-card"
+              type="button"
+              data-prompt="用通俗易懂的方式解释什么是大语言模型"
+            >
+              <span class="suggestion-icon">?</span>
+              <span>
+                <strong>解释一个概念</strong>
+                <small>把复杂知识讲简单</small>
+              </span>
+            </button>
+            <button
+              class="suggestion-card"
+              type="button"
+              data-prompt="帮我制定一个为期 7 天的 Python 学习计划"
+            >
+              <span class="suggestion-icon">↗</span>
+              <span>
+                <strong>制定一个计划</strong>
+                <small>从目标到具体行动</small>
+              </span>
+            </button>
+            <button
+              class="suggestion-card"
+              type="button"
+              data-prompt="给我讲一个关于程序员和咖啡的短笑话"
+            >
+              <span class="suggestion-icon">✦</span>
+              <span>
+                <strong>轻松聊一聊</strong>
+                <small>给今天一点灵感</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <label class="sr-only" for="messageInput">输入消息</label>
+          <textarea
+            id="messageInput"
+            name="message"
+            rows="1"
+            maxlength="20000"
+            placeholder="输入消息，和拾光聊聊…"
+            autocomplete="off"
+          ></textarea>
+          <button
+            class="send-button"
+            id="sendButton"
+            type="submit"
+            aria-label="发送消息"
+            disabled
+          >
+            <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12 14-7-4.5 14-3-5.5L5 12Z" />
+              <path d="m11.5 13.5 3.5-3.5" />
+            </svg>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <p class="composer-hint">
+          Enter 发送，Shift + Enter 换行
+          <span>AI 可能会犯错，请核对重要信息</span>
+        </p>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="avatar" aria-hidden="true"></div>
+        <div class="message-body">
+          <span class="message-author"></span>
+          <div class="message-bubble"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
